@@ -2,6 +2,13 @@
 
 `invidious-best` finds a currently available, fast public Invidious instance with API support. It is intended as a fallback in case FreeTube's Local API crashes.
 
+## Quick Start
+
+```
+wget -qO- https://raw.githubusercontent.com/actionschnitzel/invidious-best/refs/heads/main/invidious-best | python3
+```
+In FreeTube select Invidious as Background API. Set the script's output aus default and reload.
+
 ## How the Best Instance Is Selected
 
 1. The script downloads the official instance list from `https://api.invidious.io/instances.json?sort_by=health`.
