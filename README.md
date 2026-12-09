@@ -1,66 +1,52 @@
-# Best Invidious
+# Best Invidious 4 FreeTube
 
-`invidious-best` sucht eine aktuell erreichbare, schnelle öffentliche
-Invidious-Instanz mit API-Unterstützung für den Fall das FreeTubes Local API malwieder crasht.
+`invidious-best` finds a currently available, fast public Invidious instance with API support. It is intended as a fallback in case FreeTube's Local API crashes.
 
-## Wie die beste Instanz gesucht wird
+## How the Best Instance Is Selected
 
-1. Das Skript lädt die offizielle Instanzliste von
-   `https://api.invidious.io/instances.json?sort_by=health`.
-2. Es prüft parallel die darin aufgeführten Instanzen. Berücksichtigt werden
-   nur Instanzen mit HTTPS sowie aktivierter API und CORS.
-3. Für jede passende Instanz ruft es `/api/v1/stats` ab. Eine Instanz gilt als
-   erreichbar, wenn sie innerhalb des Timeouts antwortet und die Antwort
-   Invidious-Statistiken enthält.
-4. Die Antwortzeiten werden sortiert. Standardmäßig gibt das Skript die URL
-   der schnellsten Instanz aus; mit `--list` gibt es alle erreichbaren
-   Instanzen samt gemessener Antwortzeit aus.
+1. The script downloads the official instance list from `https://api.invidious.io/instances.json?sort_by=health`.
+2. It checks all listed instances in parallel. Only instances with HTTPS, API support, and CORS enabled are considered.
+3. For each matching instance, it requests `/api/v1/stats`. An instance is considered reachable if it responds within the timeout and returns valid Invidious statistics.
+4. Response times are sorted. By default, the script outputs the URL of the fastest instance. Using `--list` displays all reachable instances along with their measured response times.
 
-Die Messung ist eine Momentaufnahme: Netzwerkbedingungen und die Verfügbarkeit
-der Instanzen können sich jederzeit ändern. Die Antwortzeit des Statistik-
-Endpunkts ist außerdem kein umfassender Geschwindigkeitstest aller Funktionen
-einer Instanz.
+The measurement is only a snapshot: network conditions and instance availability can change at any time. Furthermore, the response time of the statistics endpoint is not a comprehensive speed test of all an instance's features.
 
-## Voraussetzungen
+## Requirements
 
 - Python 3
-- Eine Internetverbindung
+- An internet connection
 
-Es werden ausschließlich Module aus der Python-Standardbibliothek verwendet;
-eine Installation zusätzlicher Pakete ist nicht nötig.
+The script uses only modules from the Python standard library. No additional packages need to be installed.
 
-## Benutzung
+## Usage
 
-Im Verzeichnis dieses Projekts:
+From the project's directory:
 
 ```sh
 ./invidious-best
 ```
 
-Das Skript gibt die URL der schnellsten erreichbaren Instanz aus, zum Beispiel:
+The script outputs the URL of the fastest reachable instance, for example:
 
 ```text
 https://example.org
 ```
 
-Alle erreichbaren Instanzen mit Antwortzeit anzeigen:
+Display all reachable instances along with their response times:
 
 ```sh
 ./invidious-best --list
 ```
 
-Timeout pro Instanz und maximale Anzahl paralleler Prüfungen anpassen:
+Adjust the timeout per instance and the maximum number of parallel checks:
 
 ```sh
 ./invidious-best --timeout 5 --workers 20
 ```
 
-- `--timeout SEKUNDEN`: Timeout für jede Instanz; Standard ist `8`.
-- `--workers ANZAHL`: maximale Anzahl paralleler Prüfungen; Standard ist `10`.
-- `--list`: alle erreichbaren Instanzen nach Antwortzeit sortiert ausgeben.
-- `--help`: Hilfe zu den Optionen anzeigen.
+- `--timeout SECONDS`: Timeout for each instance. Default: `8`.
+- `--workers NUMBER`: Maximum number of parallel checks. Default: `10`.
+- `--list`: Display all reachable instances, sorted by response time.
+- `--help`: Display help for the available options.
 
-Bei ungültigen Werten für Timeout oder Worker-Anzahl (Werte kleiner oder gleich
-0), einem Fehler beim Abrufen der Instanzliste oder wenn keine passende Instanz
-erreichbar ist, zeigt das Skript eine Fehlermeldung an und beendet sich mit
-einem Fehlerstatus.
+If invalid timeout or worker values are provided (values less than or equal to `0`), if fetching the instance list fails, or if no suitable instance is reachable, the script displays an error message and exits with a non-zero status code.
