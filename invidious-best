@@ -77,9 +77,24 @@ def main():
         for elapsed, url in results:
             print(f"{url}\t{elapsed * 1000:.0f} ms")
     else:
-        print(results[0][1])
+        instance = results[0][1]
+
+        print()
+        print("\033[1;32mErgebnis\033[0m")
+        print(f"\033[1m{instance}\033[0m")
+        print()
+        print("So bindest du die Instanz in FreeTube ein:")
+        print("1. Öffne FreeTube.")
+        print("2. Gehe zu Einstellungen → Allgemein.")
+        print("3. Suche die Option für die Invidious-Instanz.")
+        print("4. Trage die oben angezeigte URL ein.")
+        print("5. Speichere die Einstellungen.")
+        print()
+        print("FreeTube verwendet nun diese Invidious-Instanz.")
+
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
