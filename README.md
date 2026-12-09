@@ -1,7 +1,7 @@
 # Best Invidious
 
 `invidious-best` sucht eine aktuell erreichbare, schnelle öffentliche
-Invidious-Instanz mit API-Unterstützung.
+Invidious-Instanz mit API-Unterstützung für den Fall das FreeTubes Local API malwieder crasht.
 
 ## Wie die beste Instanz gesucht wird
 
