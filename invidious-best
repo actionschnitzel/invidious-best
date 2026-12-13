@@ -93,6 +93,11 @@ def main():
             milliseconds = elapsed * 1000
             print(f"{url}\t{milliseconds:.0f} ms\t{connection_quality(elapsed)}")
     else:
+        instance = results[0][1]
+        print("\033[1;32mErgebnis\033[0m")
+        print(f"\033[1m{instance}\033[0m")
+        print()
+        print("Top 3")
         for rank, (elapsed, url) in enumerate(results[:3], start=1):
             milliseconds = elapsed * 1000
             print(f"{rank}. {url}\t{milliseconds:.0f} ms\t{connection_quality(elapsed)}")

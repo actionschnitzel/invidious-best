@@ -3,11 +3,6 @@
 `invidious-best` sucht eine aktuell erreichbare, schnelle öffentliche
 Invidious-Instanz mit API-Unterstützung.
 
-## Quick Start
-```
-wget -qO- https://raw.githubusercontent.com/actionschnitzel/invidious-best/refs/heads/main/invidious-best | python3
-```
-
 ## Wie die beste Instanz gesucht wird
 
 1. Das Skript lädt die offizielle Instanzliste von
@@ -47,6 +42,10 @@ Das Skript gibt standardmäßig die drei schnellsten erreichbaren Instanzen mit
 Verbindungsqualität aus, zum Beispiel:
 
 ```text
+Ergebnis
+https://example.org
+
+Top 3
 1. https://example.org    141 ms    Sehr gut
 2. https://example.net     912 ms    Mittel
 3. https://example.com    1173 ms    Schwach
