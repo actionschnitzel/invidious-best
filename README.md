@@ -3,6 +3,11 @@
 `invidious-best` sucht eine aktuell erreichbare, schnelle öffentliche
 Invidious-Instanz mit API-Unterstützung.
 
+## Quick Start
+```
+wget -qO- https://raw.githubusercontent.com/actionschnitzel/invidious-best/refs/heads/main/invidious-best | python3
+```
+
 ## Wie die beste Instanz gesucht wird
 
 1. Das Skript lädt die offizielle Instanzliste von
